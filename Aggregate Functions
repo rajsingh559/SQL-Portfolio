@@ -1,0 +1,8 @@
+
+USE CompanyDB;
+SELECT COUNT(*) AS Total_Employees FROM Employee;
+SELECT SUM(salary) AS Total_Salary FROM Employee;
+SELECT AVG(salary) AS Average_Salary FROM Employee;
+SELECT MAX(salary) AS Highest_Salary FROM Employee;
+SELECT MIN(salary) AS Lowest_Salary FROM Employee;
+SELECT COUNT(DISTINCT dept_id) AS Total_Departments FROM Employee;
