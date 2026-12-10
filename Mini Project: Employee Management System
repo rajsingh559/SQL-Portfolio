@@ -1,0 +1,40 @@
+
+CREATE DATABASE EmployeeManagement;
+USE EmployeeManagement;
+CREATE TABLE Department (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50) NOT NULL
+);
+CREATE TABLE Employee (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(100) NOT NULL,
+    salary DECIMAL(10,2),
+    city VARCHAR(50),
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+);
+INSERT INTO Department VALUES
+(1,'IT'),(2,'HR'),(3,'Finance'),(4,'Marketing');
+INSERT INTO Employee VALUES
+(101,'Raj',45000,'Patna',1),
+(102,'Amit',35000,'Delhi',2),
+(103,'Priya',60000,'Bangalore',1),
+(104,'Rahul',40000,'Mumbai',3),
+(105,'Neha',55000,'Patna',4),
+(106,'Karan',30000,'Delhi',2);
+SELECT * FROM Employee;
+SELECT * FROM Department;
+SELECT emp_name,salary FROM Employee WHERE salary>40000;
+SELECT dept_id,COUNT(*) AS Total_Employees FROM Employee GROUP BY dept_id;
+SELECT emp_name,dept_name,salary
+FROM Employee
+INNER JOIN Department
+ON Employee.dept_id=Department.dept_id;
+SELECT emp_name,salary FROM Employee
+WHERE salary=(SELECT MAX(salary) FROM Employee);
+SELECT dept_id,AVG(salary) AS Average_Salary
+FROM Employee
+GROUP BY dept_id;
+SELECT * FROM Employee ORDER BY salary DESC;
+UPDATE Employee SET salary=50000 WHERE emp_id=101;
+DELETE FROM Employee WHERE emp_id=106;
