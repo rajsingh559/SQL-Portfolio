@@ -1,0 +1,25 @@
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Database backups
+*.bak
+*.backup
+*.dump
+
+# Environment variables
+.env
+.env.*
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Mac system files
+.DS_Store
+
+# IDE settings
+.idea/
+.vscode/
